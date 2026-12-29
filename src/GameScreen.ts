@@ -1,24 +1,40 @@
-import { PLAYCORE_VERSION } from '@playcore';
+import { DisplayLayout } from '@playcore/display/DisplayLayout';
 import { PlayCoreText } from '@playcore/playCore.Text';
 import type { Application } from 'pixi.js';
 import { TEXT_STYLE } from './utils/textStyles';
 
-export class GameScreen {
-	private app: Application;
+export class GameScreen extends DisplayLayout {
 	private testLabel: PlayCoreText;
 
 	constructor(app: Application) {
-		this.app = app;
+		super(app);
 
 		this.testLabel = new PlayCoreText({
-			ref: this.app.stage,
-			text: `playCore ${PLAYCORE_VERSION}`,
+			ref: this,
+			text: 'layout',
 			style: TEXT_STYLE.standardTxt,
 		});
-		this.layout();
-		this.app.renderer.on('resize', () => this.layout());
+
+		this.setLayout();
 	}
-	private layout() {
+
+	protected onResizeDesktop() {
+		this.testLabel.text = 'Desktop';
+		this.testLabel.position.set(this.app.screen.width / 2, this.app.screen.height / 2);
+	}
+
+	protected onResizePortrait() {
+		this.testLabel.text = 'Portrait';
+		this.testLabel.position.set(this.app.screen.width / 2, this.app.screen.height / 2);
+	}
+
+	protected onResizeMobileLandscape() {
+		this.testLabel.text = 'Mobile desktop';
+		this.testLabel.position.set(this.app.screen.width / 2, this.app.screen.height / 2);
+	}
+
+	protected onResizeMobilePortrait() {
+		this.testLabel.text = 'Mobile portrait';
 		this.testLabel.position.set(this.app.screen.width / 2, this.app.screen.height / 2);
 	}
 }
