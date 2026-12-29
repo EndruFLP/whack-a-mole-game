@@ -18,7 +18,13 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
-    "noFallthroughCasesInSwitch": true
+    "noFallthroughCasesInSwitch": true,
+    "strictPropertyInitialization": false,
+
+    "paths": {
+      "@playcore": ["./playCore/playCore/index.ts"],
+      "@playcore/*": ["./playCore/playCore/*"]
+    }
   },
-  "include": ["src"]
+  "include": ["src", "playCore/playCore"]
 }
