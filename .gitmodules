@@ -1,0 +1,4 @@
+[submodule "playCore"]
+	path = playCore
+	url = https://github.com/EndruFLP/playCore.git
+	branch = submodule_playCore_v1.0.0
